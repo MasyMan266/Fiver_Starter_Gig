@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles.css">
+    <title>Raspberry Pi Health Dashboard</title>
+</head>
+<div class="container">
+    <body>
+        <h1>Pi-Dashboard</h1>
+        <div id="health-data">Loading health data...</div>
+        <script>
+            async function loadHealthData() {
+                const response = await fetch('/api/health');
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+                const rows = await response.json();
+
+                document.getElementById('health-data').innerHTML = `<pre>${JSON.stringify(rows, null, 2)}</pre>`;
+            }
+
+            loadHealthData().catch(error => {
+                document.getElementById("health-data").textContent = `Error loading health data: ${error.message}`;
+            });
+        </script>
+            
+
+    </body>
+</div>
+</html>

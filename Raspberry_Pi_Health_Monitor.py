@@ -7,7 +7,9 @@ import shutil
 import psutil
 from pathlib import Path
 
-DB_PATH = Path("/home/masyman266/system_health.db") # Path to the SQLite database file for storing system health data
+# Change as needed to the user specifications
+DB_PATH = Path("/home/masyman266/system_health.db") # Path to the SQLite database file for storing system health data; 
+                                                    
 INTERVAL = 60 # Interval seconds for collecting system health data
 TEMP_LIMIT_C = 75
 DISK_LIMIT_PERCENT = 85
