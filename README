@@ -10,3 +10,19 @@ Step 2: sudo apt install sqlite3
 Step 3: sudo apt install python3-pip
 
 Step 4: pip install psutil
+
+
+
+
+
+Sqlite Management
+-----------------
+
+    Terminal Inputs
+
+Step 1: sqlite3 "database-file-here"
+
+Step 2: >>.headers on
+        >>.mode column
+
+Step 3: >>SELECT * FROM "database-file-here"
