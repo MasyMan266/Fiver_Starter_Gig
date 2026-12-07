@@ -1,0 +1,12 @@
+Raspberry-Pi-Health-Monitoring-System
+-------------------------------------------
+
+    Terminal Inputs
+
+Step 1: sudo apt update
+
+Step 2: sudo apt install sqlite3
+
+Step 3: sudo apt install python3-pip
+
+Step 4: pip install psutil
