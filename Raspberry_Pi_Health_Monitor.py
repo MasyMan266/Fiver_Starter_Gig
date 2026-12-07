@@ -7,7 +7,7 @@ import shutil
 import psutil
 from pathlib import Path
 
-DB_PATH = Path("Raspberry_Pi_Health_Monitor/system_health.db") # Path to the SQLite database file for storing system health data
+DB_PATH = Path("./system_health.db") # Path to the SQLite database file for storing system health data
 INTERVAL = 60 # Interval seconds for collecting system health data
 TEMP_LIMIT_C = 75
 DISK_LIMIT_PERCENT = 85
