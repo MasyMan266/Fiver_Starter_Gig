@@ -9,7 +9,22 @@
 </head>
 <div class="container">
     <body>
-        <h1>Pi-Dashboard</h1>
+        <div class="stats">
+            <h2>CPU Temperature</h2>
+            <p id="cpu-temp">Loading...</p>
+        </div>
+        <div class="stats">
+            <h2>CPU Usage</h2>
+            <p id="cpu-usage">Loading...</p>
+        </div>
+        <div class="stats">
+            <h2>Memory Usage</h2>
+            <p id="mem-usage">Loading...</p>
+        </div>
+        <div class="stats">
+            <h2>Disk Usage</h2>
+            <p id="disk-usage">Loading...</p>
+        </div>
         <div id="health-data">Loading health data...</div>
         <script class="health-data-script">
             async function loadHealthData() {
@@ -20,7 +35,18 @@
                 }
                 const rows = await response.json();
 
-                document.getElementById('health-data').innerHTML = `<pre>${JSON.stringify(rows, null, 2)}</pre>`;
+                if (rows.length === 0) {
+                    document.getElementById('health-data').textContent = 'No health data available.';
+                    return;
+                }
+                const latest = rows[0];
+                document.getElementById('health-data').innerHTML = `
+                    <p>Recorded at: ${latest.recorded_at}</p>
+                    <p>CPU Temp: ${latest.cpu_temp}°C</p>
+                    <p>CPU Usage: ${latest.cpu_usage}%</p>
+                    <p>Memory Usage: ${latest.mem_perc}%</p>
+                    <p>Disk Usage: ${latest.disk_perc}%</p>
+                `;
             }
 
             loadHealthData().catch(error => {
