@@ -8,7 +8,8 @@ import psutil
 from pathlib import Path
 
 # Change as needed to the user specifications
-DB_PATH = Path("/home/masyman266/system_health.db") # Path to the SQLite database file for storing system health data; 
+DB_PATH = Path.home() / "system_health.db" if not Path("/home/masyman266/system_health.db").exists() else Path("/home/masyman266/system_health.db") # Path to the SQLite database file for storing system health data; 
+
                                                     
 INTERVAL = 60 # Interval seconds for collecting system health data
 TEMP_LIMIT_C = 75

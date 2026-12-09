@@ -1,9 +1,13 @@
 from pathlib import Path
 import sqlite3
 from flask import Flask, jsonify, send_from_directory
-from ..Raspberry_Pi_Health_Monitor import DB_PATH
+from Raspberry_Pi_Health_Monitor import DB_PATH
 
 app = Flask(__name__)
+
+@app.route("/styles.css")
+def styles():
+    return send_from_directory('.', 'styles.css')
 
 @app.route('/')
 def dashboard():
