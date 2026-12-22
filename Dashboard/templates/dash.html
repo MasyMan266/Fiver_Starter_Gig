@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="refresh" content="60">
+    <link rel="stylesheet" href="/styles.css">
+    <title>Raspberry Pi Health Dashboard</title>
+</head>
+<div class="container">
+    <body>
+        {% if latest %}
+        <div class="stats">
+            <h2>CPU Temperature</h2>
+            <p id="cpu-temp">
+                {% if latest.cpu_temp is none %}Unavailable{% else %}{{ latest.cpu_temp }} °C{% endif %}
+            </p>
+        </div>
+        <div class="stats">
+            <h2>CPU Usage</h2>
+            <p id="cpu-usage">{{ latest.cpu_usage }}%</p>
+        </div>
+        <div class="stats">
+            <h2>Memory Usage</h2>
+            <p id="mem-usage">{{ latest.mem_perc }}%</p>
+        </div>
+        <div class="stats">
+            <h2>Disk Space Percentage</h2>
+            <p id="disk-space">{{ latest.disk_perc }}%</p>
+        </div>
+        <div id="health-data">Recorded: {{ latest.recorded_at }}</div>
+        {% else %}
+        <div id="health-data">No health data available.</div>
+        {% endif %}
+    </body>
+</div>
+</html>
