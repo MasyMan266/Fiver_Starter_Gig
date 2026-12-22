@@ -3,6 +3,7 @@ from pathlib import Path
 import time
 import sqlite3
 import psutil
+from datetime import datetime
 from config import TEMP_LIMIT_C, DISK_LIMIT_PERCENT, DB_PATH
 
 def read_cpu_temperature():
@@ -39,6 +40,27 @@ def init_db(connection):
         )
         """
     )
+
+    rows = connection.execute(
+        "SELECT timestamp FROM system_health"
+    ).fetchall()
+
+    for (stored_timestamp,) in rows:
+        try:
+            int(stored_timestamp)
+            continue
+        except (TypeError, ValueError):
+            try:
+                epoch = int(datetime.fromisoformat(str(stored_timestamp)).timestamp())
+            except ValueError:
+                continue
+
+            connection.execute(
+                "UPDATE system_health SET timestamp = ? "
+                "WHERE timestamp = ?",
+                (epoch, stored_timestamp),
+            )
+
     connection.commit()
 
 def save_health(connection, health_data):
