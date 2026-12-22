@@ -39,6 +39,7 @@ def init_db(connection):
         )
         """
     )
+    connection.commit()
 
 def save_health(connection, health_data):
     try:
