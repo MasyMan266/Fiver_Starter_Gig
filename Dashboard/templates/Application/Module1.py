@@ -4,13 +4,15 @@ from tkinter import ttk
 
 def create_label(frm, text, column, row):
     try:
-        Label(
+        label = Label(
             frm,   
             text=text,
             background="black",
             fg="white",
             font=("Helvetica", 24),
-              ).grid(column=column, row=row)
+              )
+        label.grid(column=column, row=row)
+        return label
     except Exception as e:
         print(f"An error occurred: {e}")
 

@@ -18,16 +18,25 @@ def main():
     root.resizable(False, False)
 
     # Frames
-    value = collect_health()
-    
     mainfrm = create_frame(root, padding=20, column=0, row=0)
     diskfrm = create_frame(mainfrm, padding=10, column=0, row=2)
     mem_frm = create_frame(mainfrm, padding=10, column=0, row=1)
     cpu_frm = create_frame(mainfrm, padding=10, column=0, row=0)
-    create_label(cpu_frm, text="CPU Temperature: "+ str(value["cpu_temp"]), column=0, row=0)
-    create_label(cpu_frm, text="CPU Usage: "+ str(value["cpu_usage"]), column=0, row=1)
-    create_label(mem_frm, text="Memory Usage: "+ str(value["mem_perc"]), column=0, row=0)
-    create_label(diskfrm, text="Disk Usage: "+ str(value["disk_perc"]), column=0, row=0)
+    cpu_temp_label = create_label(cpu_frm, text="CPU Temperature: Loading...", column=0, row=0)
+    cpu_usage_label = create_label(cpu_frm, text="CPU Usage: Loading...", column=0, row=1)
+    mem_usage_label = create_label(mem_frm, text="Memory Usage: Loading...", column=0, row=0)
+    disk_usage_label = create_label(diskfrm, text="Disk Usage: Loading...", column=0, row=0)
+
+    def refresh_health():
+        value = collect_health()
+        cpu_temp = "Unavailable" if value["cpu_temp"] is None else f'{value["cpu_temp"]:.1f} C'
+        cpu_temp_label.configure(text=f"CPU Temperature: {cpu_temp}")
+        cpu_usage_label.configure(text=f'CPU Usage: {value["cpu_usage"]:.1f}%')
+        mem_usage_label.configure(text=f'Memory Usage: {value["mem_perc"]:.1f}%')
+        disk_usage_label.configure(text=f'Disk Usage: {value["disk_perc"]:.1f}%')
+        root.after(5000, refresh_health)
+
+    root.after(0, refresh_health)
 
     # Config
     root.columnconfigure(0, weight=1)
