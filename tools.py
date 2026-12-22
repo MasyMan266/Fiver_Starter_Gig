@@ -27,6 +27,7 @@ def collect_health():
         "disk_perc": round(disk.used / disk.total * 100, 1)
     }
 
+
 def init_db(connection):
 
     connection.execute(
