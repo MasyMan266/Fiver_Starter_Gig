@@ -1,7 +1,13 @@
 from pathlib import Path
 import sqlite3
+import sys
+
 from flask import Flask, jsonify, send_from_directory, render_template
-from main import DB_PATH
+
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from config import DB_PATH
 
 app = Flask(__name__)
 
